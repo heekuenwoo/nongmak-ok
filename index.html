@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>농막·체류형 쉼터 설치 가능한지 30초 자가진단 | 도면 제작 안내</title>
+<meta name="description" content="내 농지에 농막·농촌체류형 쉼터를 설치할 수 있는지 클릭 한 번으로 확인하세요. 면적·도로·농지 요건 자가진단부터 신고용 도면 제작까지 안내합니다.">
+<style>
+  :root{
+    --ink:#2b2a26; --ink2:#5c594f; --ink3:#8a877c;
+    --paper:#faf8f3; --card:#ffffff; --line:#e7e3d8;
+    --soil:#6b5d4f; --leaf:#4a7c4e; --leaf-d:#35603a;
+    --leaf-bg:#eef4ec; --soil-bg:#f3efe7;
+    --ok:#3b7a3f; --ok-bg:#eaf3e8; --ok-line:#bcdcb9;
+    --warn:#a9701a; --warn-bg:#f8efdd; --warn-line:#e6cf9c;
+    --no:#a23b32; --no-bg:#f7e9e7; --no-line:#e3b6b0;
+    --kakao:#FEE500; --kakao-ink:#3a1d1d;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.7; font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:0 22px;}
+  a{color:var(--leaf-d);}
+
+  /* HERO */
+  .hero{padding:48px 0 36px; text-align:center;}
+  .eyebrow{
+    display:inline-block; font-size:14px; letter-spacing:.02em;
+    color:var(--leaf-d); background:var(--leaf-bg);
+    padding:6px 14px; border-radius:999px; margin-bottom:18px; font-weight:600;
+  }
+  .hero h1{
+    font-size:32px; line-height:1.32; margin:0 0 14px; font-weight:800; letter-spacing:-.02em;
+  }
+  .hero h1 .hl{color:var(--leaf-d); border-bottom:5px solid var(--leaf-bg); padding-bottom:1px;}
+  .hero p.lead{font-size:18px; color:var(--ink2); margin:0 auto; max-width:600px;}
+  .hero .note{font-size:14px; color:var(--ink3); margin-top:18px;}
+
+  /* SECTION */
+  section{padding:26px 0; position:relative;}
+  .infographic{width:100%; max-width:720px; height:auto; border-radius:14px; display:block; margin:6px auto 0;}
+  .sec-label{
+    font-size:14px; font-weight:700; color:var(--soil); letter-spacing:.04em;
+    text-transform:uppercase; margin:0 0 6px;
+  }
+  h2{font-size:24px; margin:0 0 18px; font-weight:800; letter-spacing:-.01em;}
+  h3{font-size:19px; margin:0 0 10px; font-weight:700;}
+
+  /* QUICK FACTS */
+  .facts{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  .fact{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px;
+  }
+  .fact .k{font-size:14px; color:var(--ink3); margin-bottom:4px;}
+  .fact .v{font-size:20px; font-weight:800; color:var(--ink);}
+  .fact .v small{font-size:14px; font-weight:600; color:var(--ink2);}
+
+  /* DIAGNOSTIC */
+  .diag{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:24px 22px; margin-top:6px;
+  }
+  .diag .q{
+    display:flex; gap:13px; align-items:flex-start; padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .diag .q:last-of-type{border-bottom:none;}
+  .diag .q label{font-weight:600; cursor:pointer; flex:1;}
+  .diag .q .sub{display:block; font-weight:400; font-size:14.5px; color:var(--ink3); margin-top:2px;}
+  .diag input[type=checkbox]{
+    width:24px; height:24px; margin-top:2px; flex-shrink:0; cursor:pointer;
+    accent-color:var(--leaf);
+  }
+  .area-q{padding:16px 0 6px;}
+  .area-q .ttl{font-weight:600; margin-bottom:10px;}
+  .seg{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
+  .seg button{
+    font-family:inherit; font-size:15px; font-weight:600; cursor:pointer;
+    padding:12px 6px; border:1.5px solid var(--line); background:#fff; color:var(--ink2);
+    border-radius:10px; transition:.12s;
+  }
+  .seg button small{display:block; font-size:12px; font-weight:500; color:var(--ink3); margin-top:2px;}
+  .seg button.on{border-color:var(--leaf); background:var(--leaf-bg); color:var(--leaf-d);}
+  .seg button.on small{color:var(--leaf-d);}
+
+  .runbtn{
+    width:100%; margin-top:20px; padding:16px; font-family:inherit;
+    font-size:18px; font-weight:800; cursor:pointer; color:#fff; background:var(--leaf);
+    border:none; border-radius:12px; transition:.12s;
+  }
+  .runbtn:hover{background:var(--leaf-d);}
+  .runbtn:active{transform:scale(.99);}
+
+  /* RESULT */
+  #result{display:none;}
+  .diag-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:22px; align-items:start;}
+  .diag-right{position:sticky; top:16px;}
+  .result-empty{
+    border:1.5px dashed var(--line); border-radius:14px; padding:40px 20px;
+    text-align:center; color:var(--ink3); font-size:15px; background:#fff;
+  }
+  .verdicts{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .vcard{border-radius:14px; padding:16px 14px; border:1.5px solid;}
+  .vcard .vh{font-size:14px; font-weight:700; color:var(--ink2); margin-bottom:7px; display:flex; align-items:center; gap:6px;}
+  .vcard .vstate{font-size:18px; font-weight:800; margin-bottom:6px;}
+  .vcard .vmsg{font-size:13.5px; color:var(--ink2); line-height:1.5;}
+  .vcard.s-ok{background:var(--ok-bg); border-color:var(--ok-line);} .vcard.s-ok .vstate{color:var(--ok);}
+  .vcard.s-warn{background:var(--warn-bg); border-color:var(--warn-line);} .vcard.s-warn .vstate{color:var(--warn);}
+  .vcard.s-no{background:var(--no-bg); border-color:var(--no-line);} .vcard.s-no .vstate{color:var(--no);}
+  .convert{
+    margin-top:12px; background:var(--soil-bg); border:1px solid var(--line);
+    border-radius:12px; padding:16px 18px;
+  }
+  .convert .vh{font-size:15px; font-weight:700; color:var(--soil); margin-bottom:6px;}
+  .convert .vmsg{font-size:14.5px; color:var(--ink2);}
+  .result-cta{
+    margin-top:16px; text-align:center; padding:20px; background:var(--leaf-bg);
+    border-radius:14px;
+  }
+  .result-cta p{margin:0 0 12px; font-weight:700; font-size:17px;}
+
+  .kakao-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--kakao); color:var(--kakao-ink); font-weight:800; font-size:17px;
+    padding:15px 28px; border-radius:12px; text-decoration:none; border:none; cursor:pointer;
+    font-family:inherit;
+  }
+  .kakao-btn:hover{filter:brightness(.97);}
+  .disclaimer{font-size:13px; color:var(--ink3); margin-top:10px; line-height:1.5;}
+
+  /* COMPARE TABLE */
+  .ctable{width:100%; border-collapse:collapse; background:var(--card);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; font-size:15.5px;}
+  .ctable th, .ctable td{padding:13px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  .ctable thead th{background:var(--soil-bg); font-weight:700; color:var(--soil);}
+  .ctable tbody tr:last-child td{border-bottom:none;}
+  .ctable td:first-child, .ctable th:first-child{color:var(--ink2); font-weight:600; width:32%;}
+
+  /* SERVICE */
+  .svc{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px 24px;}
+  .price{display:flex; align-items:baseline; gap:8px; margin:4px 0 18px;}
+  .price .num{font-size:34px; font-weight:800; color:var(--leaf-d);}
+  .price .unit{font-size:16px; color:var(--ink2); font-weight:600;}
+  .steps{counter-reset:s; margin:18px 0 0; padding:0; list-style:none;}
+  .steps li{counter-increment:s; position:relative; padding:0 0 18px 46px; font-size:16px;}
+  .steps li:before{
+    content:counter(s); position:absolute; left:0; top:-2px; width:32px; height:32px;
+    background:var(--leaf-bg); color:var(--leaf-d); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px;
+  }
+  .steps li:not(:last-child):after{
+    content:""; position:absolute; left:15px; top:32px; bottom:6px; width:2px; background:var(--line);
+  }
+  .steps li b{display:block; font-weight:700; margin-bottom:1px;}
+  .steps li span{color:var(--ink2); font-size:15px;}
+
+  /* FAQ */
+  details{background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:10px; overflow:hidden;}
+  summary{padding:16px 18px; font-weight:700; cursor:pointer; font-size:16.5px; list-style:none; position:relative;}
+  summary::-webkit-details-marker{display:none;}
+  summary:after{content:"+"; position:absolute; right:18px; color:var(--ink3); font-weight:400; font-size:22px;}
+  details[open] summary:after{content:"–";}
+  details .body{padding:0 18px 18px; color:var(--ink2); font-size:15.5px;}
+
+  /* FOOTER */
+  footer{padding:30px 0 50px; text-align:center; color:var(--ink3); font-size:13.5px; line-height:1.6;}
+
+  @media (max-width:820px){
+    .diag-grid{grid-template-columns:1fr; gap:0;}
+    .diag-right{position:static; margin-top:18px;}
+    .facts{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    body{font-size:16px;}
+    .hero h1{font-size:26px;}
+    .hero{padding:36px 0 28px;}
+    .facts{grid-template-columns:1fr;}
+    .verdicts{grid-template-columns:1fr;}
+    .seg{grid-template-columns:1fr;}
+    h2{font-size:21px;}
+    .price .num{font-size:28px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="eyebrow">농막 · 농촌체류형 쉼터</span>
+    <h1>내 땅에 <span class="hl">농막·쉼터</span><br>설치할 수 있을까?</h1>
+    <p class="lead">면적·도로·농지 요건을 클릭 한 번으로 확인하세요. 주소 입력 없이, 30초면 됩니다.</p>
+    <p class="note">2026년 농지법·지자체 조례 기준 · 개인정보 입력 없음</p>
+  </header>
+
+  <!-- QUICK FACTS -->
+  <section>
+    <p class="sec-label">한눈에 보기</p>
+    <h2>농막과 쉼터, 뭐가 다를까</h2>
+    <div class="facts">
+      <div class="fact"><div class="k">농막 연면적</div><div class="v">20㎡ <small>이하 (약 6평)</small></div></div>
+      <div class="fact"><div class="k">체류형 쉼터 연면적</div><div class="v">33㎡ <small>이하 (약 10평)</small></div></div>
+      <div class="fact"><div class="k">쉼터 숙박(취침)</div><div class="v">가능 <small>임시숙소</small></div></div>
+      <div class="fact"><div class="k">쉼터 존치기간</div><div class="v">최장 12년 <small>3년 단위 연장</small></div></div>
+    </div>
+  </section>
+
+  <!-- DIAGNOSTIC -->
+  <section>
+    <p class="sec-label">자가진단</p>
+    <h2>해당하는 항목을 체크하세요</h2>
+    <div class="diag diag-grid">
+
+      <div class="diag-left">
+        <div class="q">
+          <input type="checkbox" id="c-own">
+          <label for="c-own">본인 소유의 농지인가요?
+            <span class="sub">임대·타인 명의 농지에는 설치할 수 없습니다.</span></label>
+        </div>
+
+        <div class="q">
+          <input type="checkbox" id="c-road">
+          <label for="c-road">소방차·응급차가 들어올 수 있는 도로에 접해 있나요?
+            <span class="sub">면도·이도·농도, 주민이 오래 이용한 현황도로 포함. 맹지는 불가합니다.</span></label>
+        </div>
+
+        <div class="q">
+          <input type="checkbox" id="c-zone">
+          <label for="c-zone">방재지구·붕괴위험지역 등 제한지역이 아닌가요?
+            <span class="sub">방재지구, 붕괴위험지역, 자연재해위험개선지구 등은 설치 불가입니다.</span></label>
+        </div>
+
+        <div class="q">
+          <input type="checkbox" id="c-double">
+          <label for="c-double">시설(+부속) 면적의 2배 이상 농지를 보유했나요?
+            <span class="sub">예: 쉼터 33㎡이면 약 66㎡ 이상의 농지가 필요합니다.</span></label>
+        </div>
+
+        <div class="q">
+          <input type="checkbox" id="c-jinheung">
+          <label for="c-jinheung">농업진흥지역 "밖"의 농지인가요?
+            <span class="sub">체류형 쉼터는 농업진흥지역 안에는 설치할 수 없습니다. 농막은 안·밖 모두 가능합니다.</span></label>
+        </div>
+
+        <div class="area-q">
+          <div class="ttl">설치하려는 시설의 연면적은 어느 정도인가요?</div>
+          <div class="seg" id="seg-area">
+            <button data-area="20">20㎡ 이하<small>약 6평</small></button>
+            <button data-area="33">20~33㎡<small>약 6~10평</small></button>
+            <button data-area="over">33㎡ 초과<small>10평 넘음</small></button>
+          </div>
+        </div>
+
+        <button class="runbtn" id="run">결과 확인하기</button>
+      </div>
+
+      <div class="diag-right">
+        <div class="result-empty" id="result-empty">
+          왼쪽 항목을 체크하고 <b>결과 확인하기</b>를 누르면<br>농막·쉼터 가능 여부가 여기에 표시됩니다.
+        </div>
+        <div id="result">
+          <div class="verdicts">
+            <div class="vcard" id="v-nongmak">
+              <div class="vh">🏠 농막 (20㎡)</div>
+              <div class="vstate"></div>
+              <div class="vmsg"></div>
+            </div>
+            <div class="vcard" id="v-shimter">
+              <div class="vh">🏡 체류형 쉼터 (33㎡)</div>
+              <div class="vstate"></div>
+              <div class="vmsg"></div>
+            </div>
+          </div>
+          <div class="convert" id="v-convert" style="display:none;">
+            <div class="vh">🔄 기존 농막을 쉼터로 전환</div>
+            <div class="vmsg"></div>
+          </div>
+          <div class="result-cta">
+            <p>정확한 가능 여부와 신고용 도면, 도와드릴게요</p>
+            <a class="kakao-btn" href="https://open.kakao.com/o/sfW9Y6Ai" id="kakao1">💬 오픈카톡으로 무료 문의하기</a>
+            <p class="disclaimer">본 진단은 일반 기준에 따른 참고용입니다. 데크·주차장 세부 규격과 농업진흥지역 해석은 지자체 조례마다 달라, 최종 가능 여부는 토지 정보 확인 후 안내드립니다.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section>
+    <p class="sec-label">자세히 보기</p>
+    <h2>농막 vs 체류형 쉼터 비교</h2>
+    <table class="ctable">
+      <thead><tr><th>구분</th><th>농막</th><th>체류형 쉼터</th></tr></thead>
+      <tbody>
+        <tr><td>연면적</td><td>20㎡ 이하</td><td>33㎡ 이하</td></tr>
+        <tr><td>숙박(취침)</td><td>원칙상 불가 (창고)</td><td>가능 (임시숙소)</td></tr>
+        <tr><td>설치 농지</td><td>농업진흥지역 안·밖 모두</td><td>농업진흥지역 밖만</td></tr>
+        <tr><td>소방시설</td><td>소화기</td><td>소화기 + 단독경보형감지기</td></tr>
+        <tr><td>존치기간</td><td>제한 없음</td><td>최장 12년</td></tr>
+        <tr><td>표지판</td><td>불필요</td><td>부착 의무</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14.5px; color:var(--ink3); margin-top:12px;">
+      공통: 콘크리트 기초, 처마 1m·데크(외벽 최장변×1.5m)·주차장 1면은 면적 별도 / 전입신고 불가 / 농지대장 등재 의무 / 한 세대당 쉼터는 전국 합산 33㎡.
+    </p>
+  </section>
+
+  <!-- SERVICE -->
+  <section>
+    <p class="sec-label">도면 제작 안내</p>
+    <h2>신고용 도면, 만들어 드립니다</h2>
+    <div class="svc">
+      <h3>셀프 신고는 가능해도, 도면이 막막하다면</h3>
+      <p style="color:var(--ink2); margin:0;">세움터 신고는 직접 하실 수 있지만, 배치도·평면도는 비전공자가 그리기 어렵습니다. 신고에 바로 쓸 수 있는 도면을 제작해 PDF로 보내드립니다.</p>
+      <div class="price"><span class="num">6만원</span><span class="unit">건당 · 도면 작성 + 가능 여부 상담 포함</span></div>
+      <p style="font-size:14px; color:var(--ink3); margin:-8px 0 0;">증축·전환 등 복잡한 경우는 문의 시 별도 안내드립니다.</p>
+      <ol class="steps">
+        <li><b>오픈카톡으로 문의</b><span>토지 위치, 설치하려는 시설(농막/쉼터), 희망 크기를 알려주세요.</span></li>
+        <li><b>가능 여부 확인</b><span>요건을 검토해 설치 가능 여부를 안내드립니다. 복잡한 경우만 금액을 별도로 알려드려요.</span></li>
+        <li><b>도면 제작</b><span>배치도·평면도를 신고 기준에 맞게 작성합니다.</span></li>
+        <li><b>PDF 전달</b><span>완성된 도면을 메일 또는 카톡으로 보내드립니다.</span></li>
+        <li><b>본인이 세움터 신고</b><span>받으신 도면을 첨부해 직접 신고하시면 됩니다. 절차도 안내해 드려요.</span></li>
+      </ol>
+      <div style="text-align:center; margin-top:8px;">
+        <a class="kakao-btn" href="https://open.kakao.com/o/sfW9Y6Ai" id="kakao2">💬 오픈카톡으로 문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <p class="sec-label">자주 묻는 질문</p>
+    <h2>궁금한 점</h2>
+
+    <details><summary>농막에서 잠을 자도 되나요?</summary>
+      <div class="body">농막은 원래 농자재 보관·휴식용 창고라 상시 거주나 숙박 목적은 아닙니다. 취침을 포함한 체류가 목적이라면 체류형 쉼터가 맞습니다.</div></details>
+
+    <details><summary>기존 농막을 쉼터로 바꿀 수 있나요?</summary>
+      <div class="body">쉼터의 입지·면적 기준에 맞으면 전환 신청이 가능합니다. 기존에 신고되지 않았던 농막도 일정 조건이면 개정 시행일(2025.1.24)로부터 3년 이내에 전환할 수 있습니다. 위 진단에서 확인해 보세요.</div></details>
+
+    <details><summary>전입신고를 할 수 있나요?</summary>
+      <div class="body">농막·쉼터 모두 임시 시설이라 전입신고는 불가합니다. 전입신고를 하면 농지 불법전용으로 원상복구 명령을 받을 수 있습니다.</div></details>
+
+    <details><summary>데크나 주차장도 면적에 포함되나요?</summary>
+      <div class="body">처마(1m 이내), 데크(가장 긴 외벽 길이×1.5m 이내), 정화조, 주차장 1면은 연면적에서 제외됩니다. 다만 세부 규격은 지자체 조례에 따라 달라질 수 있어 확인이 필요합니다.</div></details>
+
+    <details><summary>맹지인데 설치할 수 있나요?</summary>
+      <div class="body">소방차·응급차가 진입할 수 있는 도로에 접해야 합니다. 현황도로도 인정되지만, 진입로가 전혀 없는 맹지는 반려될 가능성이 높습니다. 애매한 경우 토지 정보를 보내주시면 확인해 드립니다.</div></details>
+  </section>
+
+  <footer>
+    본 페이지는 일반적인 제도 안내를 위한 참고 자료이며, 법적 효력을 갖지 않습니다.<br>
+    실제 설치 가능 여부는 토지 소재지 지자체의 최종 확인이 필요합니다.<br>
+    © 농막·쉼터 설치 안내
+  </footer>
+
+</div>
+
+<script>
+  // 면적 선택 (세그먼트)
+  let areaPick = null;
+  document.querySelectorAll('#seg-area button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('#seg-area button').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      areaPick = btn.dataset.area;
+    });
+  });
+
+  const $ = id => document.getElementById(id);
+
+  function setCard(card, state, label, msg){
+    card.classList.remove('s-ok','s-warn','s-no');
+    card.classList.add(state);
+    card.querySelector('.vstate').textContent = label;
+    card.querySelector('.vmsg').textContent = msg;
+  }
+
+  $('run').addEventListener('click', ()=>{
+    const own   = $('c-own').checked;
+    const road  = $('c-road').checked;
+    const zone  = $('c-zone').checked;
+    const dbl   = $('c-double').checked;
+    const jin   = $('c-jinheung').checked;
+
+    if(!areaPick){
+      alert('연면적 항목을 선택해 주세요.');
+      return;
+    }
+
+    // 공통 필수요건 (소유, 도로, 제한지역 아님, 농지 2배)
+    const baseFails = [];
+    if(!own)  baseFails.push('본인 소유 농지');
+    if(!road) baseFails.push('도로 접함');
+    if(!zone) baseFails.push('제한지역 여부');
+    if(!dbl)  baseFails.push('농지 2배 보유');
+
+    // === 농막 판정 (진흥지역 무관, 면적 20㎡ 이하) ===
+    const nm = $('v-nongmak');
+    if(areaPick === 'over' || areaPick === '33'){
+      setCard(nm,'s-no','설치 어려움',
+        areaPick==='over' ? '연면적이 33㎡를 넘어 농막·쉼터 모두 기준을 초과합니다.'
+        : '농막은 20㎡ 이하여야 합니다. 20~33㎡라면 쉼터를 검토하세요.');
+    } else if(baseFails.length>0){
+      setCard(nm,'s-warn','조건부 검토',
+        baseFails.join(', ') + ' 항목이 확인되지 않았습니다. 보완하면 가능할 수 있어요.');
+    } else {
+      setCard(nm,'s-ok','설치 가능성 높음',
+        '20㎡ 이하 농막의 기본 요건을 충족합니다. 신고용 도면과 소화기 설치가 필요합니다.');
+    }
+
+    // === 쉼터 판정 (진흥지역 밖 필요, 면적 33㎡ 이하) ===
+    const sh = $('v-shimter');
+    const shFails = baseFails.slice();
+    if(!jin) shFails.push('농업진흥지역 밖');
+    if(areaPick === 'over'){
+      setCard(sh,'s-no','설치 어려움','연면적이 33㎡를 초과해 쉼터 기준을 넘습니다.');
+    } else if(shFails.length>0){
+      setCard(sh,'s-warn','조건부 검토',
+        shFails.join(', ') + ' 항목이 확인되지 않았습니다. 보완하면 가능할 수 있어요.');
+    } else {
+      setCard(sh,'s-ok','설치 가능성 높음',
+        '33㎡ 이하 쉼터의 기본 요건을 충족합니다. 도면, 소방시설, 표지판이 필요합니다.');
+    }
+
+    // === 전환 안내 (20~33㎡ 농막 보유 맥락) ===
+    const cv = $('v-convert');
+    if(areaPick === '33'){
+      cv.style.display='block';
+      cv.querySelector('.vmsg').textContent =
+        '연면적이 농막(20㎡) 기준은 넘지만 쉼터(33㎡) 기준에는 맞습니다. 기존 농막이 있다면 쉼터로 전환 신청 대상일 수 있습니다(시행일 2025.1.24부터 3년 이내).';
+    } else {
+      cv.style.display='none';
+    }
+
+    document.getElementById('result-empty').style.display='none';
+    $('result').style.display='block';
+    if(window.innerWidth <= 820){
+      $('result').scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+  });
+</script>
+
+</body>
+</html>
